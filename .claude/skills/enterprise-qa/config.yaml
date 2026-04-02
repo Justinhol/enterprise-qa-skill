@@ -1,0 +1,14 @@
+database:
+  type: sqlite
+  path: /Users/justinhol/code/learning/interview-exam/enterprise-qa-data/enterprise.db
+
+knowledge_base:
+  root_path: /Users/justinhol/code/learning/interview-exam/enterprise-qa-data/knowledge
+  index_type: bm25
+
+llm:
+  provider: openai
+  api_key: ${OPENAI_API_KEY}
+  model: gpt-4o-mini
+
+timezone: Asia/Shanghai
