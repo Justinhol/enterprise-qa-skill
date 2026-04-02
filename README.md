@@ -63,22 +63,7 @@ print(qa.query('年假怎么计算？'))
 
 ## 使用方式
 
-### 方式一：命令行运行
-
-```bash
-cd .claude/skills/enterprise-qa
-
-# 设置环境变量
-export ENTERPRISE_QA_DB_PATH="/path/to/enterprise-qa-data/enterprise.db"
-export ENTERPRISE_QA_KB_PATH="/path/to/enterprise-qa-data/knowledge"
-
-# 运行
-python enterprise_qa.py "张三的部门是什么？"
-python enterprise_qa.py "年假怎么计算？"
-python enterprise_qa.py "王五符合 P5 晋升 P6 条件吗？"
-```
-
-### 方式二：Claude Code 中使用
+### Claude Code 中使用
 
 将 Skill 复制到 Claude Code 的 skills 目录：
 
@@ -87,33 +72,7 @@ cp -r .claude/skills/enterprise-qa ~/.claude/skills/
 ```
 
 在 Claude Code 中使用触发词：
-- `/qa "问题"`
 - `/enterprise-qa "问题"`
-- `@enterprise "问题"`
-
-### 方式三：作为模块导入
-
-```python
-import sys
-sys.path.insert(0, './.claude/skills/enterprise-qa')
-
-from enterprise_qa import EnterpriseQA
-
-# 方式 A：自动读取环境变量
-qa = EnterpriseQA()
-
-# 方式 B：指定配置
-from enterprise_qa import Config
-config = Config(
-    db_path='./enterprise-qa-data/enterprise.db',
-    kb_path='./enterprise-qa-data/knowledge'
-)
-qa = EnterpriseQA(config)
-
-# 提问
-response = qa.query("张三的部门是什么？")
-print(response)
-```
 
 ## 测试用例
 
